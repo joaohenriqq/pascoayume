@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>PascoaYume - Doces Artesanais</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#452716",
+            "secondary": "#6a5b59",
+            "surface": "#f9faf5",
+            "surface-container-low": "#f3f4ef",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-surface": "#1a1c19",
+            "outline-variant": "#d4c3bb"
+          },
+          fontFamily: { "headline": ["Noto Serif"], "body": ["Work Sans"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    body { min-height: 100dvh; font-family: 'Work Sans', sans-serif; }
+    h1, h2, h3 { font-family: 'Noto Serif', serif; }
+    .editorial-spacing { letter-spacing: -0.02em; }
+    .gallery-thumb { cursor: pointer; transition: opacity 0.3s; }
+    .gallery-thumb:hover { opacity: 0.8; }
+    .gallery-thumb.active { ring: 2px solid #452716; }
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      color: white;
+      padding: 1rem;
+      font-family: 'Work Sans', sans-serif;
+    }
+    .photo-container { position: relative; overflow: hidden; }
+  </style>
+  <script>
+    function changeMainImage(category, newSrc, caption) {
+      const mainImg = document.getElementById('main-' + category);
+      const mainCaption = document.getElementById('caption-main-' + category);
+      if (mainImg) {
+        mainImg.src = newSrc;
+      }
+      if (mainCaption && caption) {
+        mainCaption.textContent = caption;
+      }
+      document.querySelectorAll('.thumb-' + category).forEach(thumb => {
+        thumb.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface">
+  <header class="fixed top-0 w-full z-50 bg-[#F3F4EF]/80 backdrop-blur-md">
+    <nav class="flex justify-between items-center px-6 py-4 max-w-screen-xl mx-auto">
+      <div class="flex items-center gap-2">
+        <img src="/yumelogo.png" alt="Yume" class="h-8 w-auto"/>
+      </div>
+      <a class="bg-[#452716] text-white px-5 py-2 text-sm font-medium rounded-md hover:opacity-80" href="https://wa.me/5582996143700?text=Olá! Gostaria de fazer uma encomenda" target="_blank">Pedir no WhatsApp</a>
+    </nav>
+  </header>
+
+  <main class="pt-24 pb-12 px-6 max-w-screen-md mx-auto">
+    <section class="mb-20">
+      <div class="mb-8">
+        <span class="block text-[#452716] text-xs tracking-[0.2em] mb-4 font-bold">PÁSCOA YUME</span>
+        <h1 class="text-4xl font-bold leading-tight editorial-spacing text-[#452716] mb-6">Olá, Feliz Páscoa!</h1>
+        <p class="text-[#6a5b59] text-lg leading-relaxed mb-4">É um prazer apresentar mais uma Páscoa deliciosa para você. Aqui na Yume nós fazemos tudo com muito capricho e carinho, especialmente para momentos únicos como este.</p>
+        <p class="text-[#6a5b59] text-base italic">Com amor,<br/>Equipe Yume</p>
+        <div class="mt-4 flex justify-start">
+          <img src="/yumelogo.png" alt="Yume" class="h-14 w-auto opacity-90"/>
+        </div>
+      </div>
+      <div class="photo-container aspect-[3/4] overflow-hidden rounded-lg bg-[#f3f4ef]">
+        <img class="w-full h-full object-cover" src="/image-0032.webp"/>
+        <div class="photo-caption text-sm">Coleção Páscoa Yume</div>
+      </div>
+    </section>
+
+    <!-- Barras Recheadas -->
+    <section class="mb-20">
+      <div class="flex flex-col items-start mb-12">
+        <h2 class="text-3xl font-bold text-[#452716] mb-2">Barras Recheadas</h2>
+        <div class="w-12 h-px bg-[#d4c3bb] opacity-40"></div>
+      </div>
+      <div class="mb-4">
+        <div class="photo-container aspect-square overflow-hidden rounded-lg bg-[#f3f4ef]">
+          <img id="main-barras" class="w-full h-full object-cover" src="/image-0037.webp"/>
+          <div id="caption-main-barras" class="photo-caption text-base font-medium">Barras Recheadas</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-2 mb-6">
+        <div class="photo-container relative">
+          <img class="thumb-barras gallery-thumb active aspect-square object-cover rounded-md w-full h-full" src="/image-0037.webp" onclick="changeMainImage('barras', '/image-0037.webp', 'Barras Recheadas')"/>
+          <div class="photo-caption text-xs">Barras Recheadas</div>
+        </div>
+        <div class="photo-container relative">
+          <img class="thumb-barras gallery-thumb aspect-square object-cover rounded-md w-full h-full" src="/image-0044.webp" onclick="changeMainImage('barras', '/image-0044.webp', 'Barra Caribe')"/>
+          <div class="photo-caption text-xs">Caribe</div>
+        </div>
+        <div class="photo-container relative">
+          <img class="thumb-barras gallery-thumb aspect-square object-cover rounded-md w-full h-full" src="/image-0046.webp" onclick="changeMainImage('barras', '/image-0046.webp', 'Barra Café')"/>
+          <div class="photo-caption text-xs">Café</div>
+        </div>
+        <div class="photo-container relative">
+          <img class="thumb-barras gallery-thumb aspect-square object-cover rounded-md w-full h-full" src="/image-0047.webp" onclick="changeMainImage('barras', '/image-0047.webp', 'Barra Kids')"/>
+          <div class="photo-caption text-xs">Kids</div>
+        </div>
+        <div class="photo-container relative">
+          <img class="thumb-barras gallery-thumb aspect-square object-cover rounded-md w-full h-full" src="/image-0094.webp" onclick="changeMainImage('barras', '/image-0094.webp', 'Barra Pistache')"/>
+          <div class="photo-caption text-xs">Pistache</div>
+        </div>
+      </div>
+      <div class="space-y-4 mb-6">
+        <div class="flex justify-between items-baseline">
+          <h3 class="text-xl font-bold text-[#452716]">Barra Caribe</h3>
+          <span class="text-[#452716] font-medium">R$ 89</span>
+        </div>
+        <p class="text-[#6a5b59] text-sm">Barra de chocolate ao leite recheada com brigadeiro belga e banana passa.</p>
+        
+        <div class="flex justify-between items-baseline mt-4">
+          <h3 class="text-xl font-bold text-[#452716]">Barra Café Especial</h3>
+          <span class="text-[#452716] font-medium">R$ 89</span>
+        </div>
+        <p class="text-[#6a5b59] text-sm">Barra de chocolate meio amargo com grãos triturados de café, recheada com brigadeiro de café e chocolate.</p>
+        
+        <div class="flex justify-between items-baseline mt-4">
+          <h3 class="text-xl font-bold text-[#452716]">Barra Bolinho de Cenoura</h3>
+          <span class="text-[#452716] font-medium">R$ 89</span>
+        </div>
+        <p class="text-[#6a5b59] text-sm">Barra de chocolate ao leite recheada com bolo de cenoura e brigadeiro belga.</p>
+        
+        <div class="flex justify-between items-baseline mt-4">
+          <h3 class="text-xl font-bold text-[#452716]">Barra Pistache</h3>
+          <span class="text-[#452716] font-medium">R$ 89</span>
+        </div>
+        <p class="text-[#6a5b59] text-sm">Barra de chocolate branco com pistache triturado, recheado com brigadeiro de pistache.</p>
+      </div>
+      <a class="inline-block bg-[#452716] text-white px-5 py-2 text-sm rounded-md hover:opacity-80" href="https://wa.me/5582996143700?text=Olá! Gostaria de encomendar Barras Recheadas" target="_blank">Encomendar</a>
+    </section>
+
+    <!-- Ovinho de Morango -->
+    <section class="mb-20">
+      <div class="mb-4">
+        <div class="photo-container aspect-square overflow-hidden rounded-lg bg-[#f3f4ef]">
+          <img id="main-ovinho" class="w-full h-full object-cover" src="/image-0058.webp"/>
+          <div class="photo-caption text-base font-medium">Ovinho de Morango</div>
+        </div>
+      </div>
+      <div class="flex justify-between items-baseline mb-2">
+        <h3 class="text-2xl text-[#452716]">Ovinho de Morango</h3>
+        <span class="text-[#452716] font-medium text-lg">R$ 23</span>
+      </div>
+      <p class="text-[#6a5b59] text-sm mb-4">Bombom de morango no formato de ovo de páscoa. Recheado com brigadeiro de ninho ou brigadeiro belga. Embalado com papel chumbo e lacinho.</p>
+      <a class="inline-block bg-[#452716] text-white px-5 py-2 text-sm rounded-md hover:opacity-80" href="https://wa.me/5582996143700?text=Olá! Gostaria de encomendar Ovinho de Morango" target="_blank">Encomendar</a>
+    </section>
+
+    <!-- Ovos de Colher -->
+    <section class="mb-20">
+      <div class="flex flex-col items-start mb-12">
+        <h2 class="text-3xl font-bold text-[#452716] mb-2">Ovos de Colher</h2>
+        <div class="w-12 h-px bg-[#d4c3bb] opacity-40"></div>
+      </div>
+      <div class="mb-4">
+        <div class="photo-container aspect-square overflow-hidden rounded-lg bg-[#f3f4ef]">
+          <img id="main-ovos" class="w-full h-full object-cover" src="/image-0068.webp"/>
+          <div id="caption-main-ovos" class="photo-caption text-base font-medium">Ovos Especiais</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-2 mb-6">
+        <div class="photo-container relative">
+          <img class="thumb-ovos gallery-thumb active aspect-square object-cover rounded-md w-full h-full" src="/image-0068.webp" onclick="changeMainImage('ovos', '/image-0068.webp', 'Ovo Kinder Bueno')"/>
+          <div class="photo-caption text-xs">Kinder Bueno</div>
+        </div>
+        <div class="photo-container relative">
+          <img class="thumb-ovos gallery-thumb aspect-square object-cover rounded-md w-full h-full" src="/image-0024.webp" onclick="changeMainImage('ovos', '/image-0024.webp', 'Ovo Pink Lemonade')"/>
+          <div class="photo-caption text-xs">Pink Lemonade</div>
+        </div>
+        <div class="photo-container relative">
+          <img class="thumb-ovos gallery-thumb aspect-square object-cover rounded-md w-full h-full" src="/image-0045.webp" onclick="changeMainImage('ovos', '/image-0045.webp', 'Ovo Belga')"/>
+          <div class="photo-caption text-xs">Belga</div>
+        </div>
+      </div>
+      <div class="space-y-4 mb-6">
+        <div class="flex justify-between items-baseline">
+          <h3 class="text-xl text-[#452716]">Mini 250g</h3>
+          <span class="text-[#452716] font-medium text-lg">R$ 72</span>
+        </div>
+        <div class="flex justify-between items-baseline">
+          <h3 class="text-xl text-[#452716]">2 Unidades Mini</h3>
+          <span class="text-[#452716] font-medium text-lg">R$ 138</span>
+        </div>
+        <div class="flex justify-between items-baseline">
+          <h3 class="text-xl text-[#452716]">500g</h3>
+          <span class="text-[#452716] font-medium text-lg">R$ 147</span>
+        </div>
+      </div>
+      <div class="space-y-4 mb-6">
+        <h4 class="text-lg font-bold text-[#452716]">Sabores Tradicionais</h4>
+        <p class="text-[#6a5b59] text-sm">Belga · Lotus · Red velvet · Torta de Limão · Casadinho</p>
+        <h4 class="text-lg font-bold text-[#452716] mt-4">Sabores Especiais</h4>
+        <p class="text-[#6a5b59] text-sm">Kinder Bueno · Pistache · Oreo com nutella · Pink Limonade</p>
+      </div>
+      <a class="inline-block bg-[#452716] text-white px-5 py-2 text-sm rounded-md hover:opacity-80" href="https://wa.me/5582996143700?text=Olá! Gostaria de encomendar Ovos de Colher" target="_blank">Encomendar</a>
+    </section>
+
+    <!-- Trio de Mini Ovos -->
+    <section class="mb-20">
+      <div class="flex flex-col items-start mb-8">
+        <h2 class="text-3xl font-bold text-[#452716] mb-2">Trio de Mini Ovos</h2>
+        <div class="w-12 h-px bg-[#d4c3bb] opacity-40"></div>
+      </div>
+      <div class="mb-4">
+        <div class="photo-container aspect-[4/5] overflow-hidden rounded-lg bg-[#f3f4ef]">
+          <img id="main-trio" class="w-full h-full object-cover" src="/image-0074.webp"/>
+          <div id="caption-main-trio" class="photo-caption text-base font-medium">Trio de Mini Ovos</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-2 mb-6">
+        <div class="photo-container relative">
+          <img class="thumb-trio gallery-thumb active aspect-square object-cover rounded-md w-full h-full" src="/image-0074.webp" onclick="changeMainImage('trio', '/image-0074.webp', 'Trio de Mini Ovos')"/>
+          <div class="photo-caption text-xs">Trio de Mini Ovos</div>
+        </div>
+        <div class="photo-container relative">
+          <img class="thumb-trio gallery-thumb aspect-square object-cover rounded-md w-full h-full" src="/image-trio2.png" onclick="changeMainImage('trio', '/image-trio2.png', 'Trio de Mini Ovos')"/>
+          <div class="photo-caption text-xs">Trio de Mini Ovos</div>
+        </div>
+      </div>
+      <div class="flex justify-between items-baseline mb-2">
+        <h3 class="text-2xl text-[#452716]">Trio de Mini Ovos</h3>
+        <span class="text-[#452716] font-medium text-lg">R$ 168</span>
+      </div>
+      <p class="text-[#6a5b59] text-sm mb-4">Escolha 3 sabores de ovos de colher recheados com 250g cada.</p>
+      <div class="space-y-4 mb-6">
+        <h4 class="text-lg font-bold text-[#452716]">Sabores Tradicionais</h4>
+        <p class="text-[#6a5b59] text-sm">Belga · Lotus · Red velvet · Torta de Limão · Casadinho</p>
+        <h4 class="text-lg font-bold text-[#452716] mt-4">Sabores Especiais</h4>
+        <p class="text-[#6a5b59] text-sm">Kinder Bueno · Pistache · Oreo com nutella · Pink Limonade</p>
+      </div>
+      <a class="inline-block bg-[#452716] text-white px-5 py-2 text-sm rounded-md hover:opacity-80" href="https://wa.me/5582996143700?text=Olá! Gostaria de encomendar Trio de Mini Ovos" target="_blank">Encomendar</a>
+    </section>
+
+    <!-- Bolos Caseiros -->
+    <section class="mb-20">
+      <div class="flex flex-col items-start mb-8">
+        <h2 class="text-3xl font-bold text-[#452716] mb-2">Bolos Caseiros</h2>
+        <div class="w-12 h-px bg-[#d4c3bb] opacity-40"></div>
+      </div>
+      <div class="mb-4">
+        <div class="photo-container aspect-[3/4] overflow-hidden rounded-lg bg-[#f3f4ef]">
+          <img id="main-bolos" class="w-full h-full object-cover" src="/image-0084.webp"/>
+          <div id="caption-main-bolos" class="photo-caption text-base font-medium">Red Velvet</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-2 mb-6">
+        <div class="photo-container relative">
+          <img class="thumb-bolos gallery-thumb active aspect-square object-cover rounded-md w-full h-full" src="/image-0084.webp" onclick="changeMainImage('bolos', '/image-0084.webp', 'Red Velvet')"/>
+          <div class="photo-caption text-xs">Red Velvet</div>
+        </div>
+        <div class="photo-container relative">
+          <img class="thumb-bolos gallery-thumb aspect-square object-cover rounded-md w-full h-full" src="/image-0089.webp" onclick="changeMainImage('bolos', '/image-0089.webp', 'Chocolate Belga')"/>
+          <div class="photo-caption text-xs">Chocolate Belga</div>
+        </div>
+        <div class="photo-container relative">
+          <img class="thumb-bolos gallery-thumb aspect-square object-cover rounded-md w-full h-full" src="/image-0052.webp" onclick="changeMainImage('bolos', '/image-0052.webp', 'Limão Siciliano')"/>
+          <div class="photo-caption text-xs">Limão Siciliano</div>
+        </div>
+        <div class="photo-container relative">
+          <img class="thumb-bolos gallery-thumb aspect-square object-cover rounded-md w-full h-full" src="/image-0053.webp" onclick="changeMainImage('bolos', '/image-0053.webp', 'Bolo de Noiva')"/>
+          <div class="photo-caption text-xs">Bolo de Noiva</div>
+        </div>
+      </div>
+      <div class="space-y-6 mb-8">
+        <div class="space-y-4">
+          <div class="flex justify-between items-baseline gap-4">
+            <h3 class="text-xl font-bold text-[#452716]">Red Velvet</h3>
+            <div class="flex gap-4">
+              <span class="text-[#452716] font-medium">P R$ 98</span>
+              <span class="text-[#452716] font-medium">G R$ 187</span>
+            </div>
+          </div>
+          <p class="text-[#6a5b59] text-sm">Com brigadeiro de cream cheese.</p>
+        </div>
+        
+        <div class="space-y-4 pt-4 border-t border-[#d4c3bb]">
+          <div class="flex justify-between items-baseline gap-4">
+            <h3 class="text-xl font-bold text-[#452716]">Chocolate Belga</h3>
+            <div class="flex gap-4">
+              <span class="text-[#452716] font-medium">P R$ 98</span>
+              <span class="text-[#452716] font-medium">G R$ 187</span>
+            </div>
+          </div>
+          <p class="text-[#6a5b59] text-sm">Com brigadeiro cremoso.</p>
+        </div>
+        
+        <div class="space-y-4 pt-4 border-t border-[#d4c3bb]">
+          <div class="flex justify-between items-baseline gap-4">
+            <h3 class="text-xl font-bold text-[#452716]">Limão Siciliano</h3>
+            <div class="flex gap-4">
+              <span class="text-[#452716] font-medium">P R$ 98</span>
+              <span class="text-[#452716] font-medium">G R$ 187</span>
+            </div>
+          </div>
+          <p class="text-[#6a5b59] text-sm">Com geleia de frutas vermelhas e brigadeiro branco.</p>
+        </div>
+        
+        <div class="space-y-4 pt-4 border-t border-[#d4c3bb]">
+          <div class="flex justify-between items-baseline gap-4">
+            <h3 class="text-xl font-bold text-[#452716]">Bolo de Noiva</h3>
+            <div class="flex gap-4">
+              <span class="text-[#452716] font-medium">P R$ 98</span>
+              <span class="text-[#452716] font-medium">G R$ 187</span>
+            </div>
+          </div>
+          <p class="text-[#6a5b59] text-sm">Ameixa, passas e frutas cristalizadas ao vinho. Com calda de doce de leite ou de glacê real.</p>
+        </div>
+      </div>
+      <a class="inline-block bg-[#452716] text-white px-5 py-2 text-sm rounded-md hover:opacity-80" href="https://wa.me/5582996143700?text=Olá! Gostaria de encomendar Bolo Caseiro" target="_blank">Encomendar</a>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="mb-20">
+      <div class="text-center bg-[#f3f4ef] p-10 rounded-lg">
+        <h2 class="text-3xl font-bold text-[#452716] mb-4">Faça sua encomenda</h2>
+        <p class="text-[#6a5b59] mb-4">Aceitaremos encomendas até o dia 17/04</p>
+        <p class="text-[#6a5b59] mb-2">Formas de pagamento: Pix · Cartões de crédito</p>
+        <p class="text-[#6a5b59] text-sm mb-8">Consulte-nos para valores e opções de entregas.</p>
+        <a class="inline-block bg-[#452716] text-white px-8 py-4 text-sm font-bold tracking-widest uppercase rounded-md hover:opacity-90" href="https://wa.me/5582996143700?text=Olá! Gostaria de fazer uma encomenda de Páscoa" target="_blank">Pedir no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full py-12 px-6 mt-20 bg-[#F3F4EF]">
+    <div class="flex flex-col items-center space-y-6 text-center">
+      <img src="/yumelogo.png" alt="Yume" class="h-8 w-auto"/>
+      <p class="text-sm text-[#6A5B5B]">(82) 99614-3700</p>
+      <p class="text-xs text-[#6A5B5B]">Av. Luiz Ramalho de Castro, 525 - Jatiúca</p>
+      <div class="w-12 h-px bg-[#d4c3bb] opacity-30"></div>
+      <p class="text-[10px] uppercase tracking-[0.2em] text-[#6A5B5B]">© 2026 Yume Cakes</p>
+    </div>
+  </footer>
+</body>
+</html>
