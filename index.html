@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <title>PascoaYume - Doces Artesanais</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
@@ -99,7 +99,7 @@
       </div>
       <div class="mb-4">
         <div class="photo-container aspect-square overflow-hidden rounded-lg bg-[#f3f4ef]">
-          <img id="main-barras" class="w-full h-full object-cover" src="image-0037.webp" loading="lazy" decoding="async"/>
+          <img id="main-barras" fetchpriority="high" class="w-full h-full object-cover" src="image-0037.webp" loading="lazy" decoding="async"/>
           <div id="caption-main-barras" class="photo-caption text-base font-medium">Barras Recheadas</div>
         </div>
       </div>
@@ -177,7 +177,7 @@
       </div>
       <div class="mb-4">
         <div class="photo-container aspect-square overflow-hidden rounded-lg bg-[#f3f4ef]">
-          <img id="main-ovos" class="w-full h-full object-cover" src="image-0068.webp" loading="lazy" decoding="async"/>
+          <img id="main-ovos" fetchpriority="high" class="w-full h-full object-cover" src="image-0068.webp" loading="lazy" decoding="async"/>
           <div id="caption-main-ovos" class="photo-caption text-base font-medium">Pistache</div>
         </div>
       </div>
